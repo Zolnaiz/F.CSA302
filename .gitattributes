@@ -8,3 +8,4 @@ Makefile   text eol=lf
 *.yml      text eol=lf
 *.pdf      binary
 *.png      binary
+*.bat      text eol=crlf

@@ -38,5 +38,5 @@ def build(n):
 
 
 if __name__ == "__main__":
-    for arg in sys.argv[1:] or [str(i) for i in range(1, 11)]:
+    for arg in sys.argv[1:] or [str(i) for i in range(1, 13)]:
         build(int(arg))

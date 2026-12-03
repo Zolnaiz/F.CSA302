@@ -5,7 +5,7 @@
 # Шаардлага: texlive-xetex texlive-latex-extra fonts-dejavu python3
 set -euo pipefail
 cd "$(dirname "$0")/.."
-labs=("$@"); [ ${#labs[@]} -eq 0 ] && labs=(1 2 3 4 5 6 7 8 9 10)
+labs=("$@"); [ ${#labs[@]} -eq 0 ] && labs=(1 2 3 4 5 6 7 8 9 10 11 12)
 
 python3 tools/guides.py "${labs[@]}"
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT

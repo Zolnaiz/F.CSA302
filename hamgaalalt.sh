@@ -13,6 +13,74 @@ step() {
   bash -c "$*"
 }
 
+lab1() {
+  cd lab1
+  say "WSL2 дээрх Ubuntu: жинхэнэ Linux кернел"
+  step "uname -a; grep PRETTY /etc/os-release"
+  say "NAT сүлжээ: VM дотоод 172.x хаягтай, интернэт ажиллана"
+  step "ip -4 addr show eth0 | grep inet; ping -c 2 8.8.8.8"
+  say "Windows-ийн диск /mnt/c дор — файл шууд хуулна"
+  step "cp test.txt /tmp/ && cat /tmp/test.txt"
+  say "SSH сервер ажиллаж байна (PuTTY-ээр түлхүүрээр нэвтэрнэ)"
+  step "service ssh status | head -3"
+  say "C → машины код (ELF), Java → bytecode (JVM)"
+  step "gcc hello.c -o /tmp/hello && /tmp/hello && file /tmp/hello"
+  step "java HelloWorld.java"
+  cd ..
+}
+
+lab2() {
+  cd lab2 && gcc -Wall -Wextra -o FileCopy FileCopy.c
+  say "Файл хуулах: нэрийг асууна, бүх алдааг шалгана"
+  step "printf 'input.txt\n/tmp/out.txt\n' | ./FileCopy && cmp input.txt /tmp/out.txt && echo 'агуулга ижил'"
+  say "12 автомат тест: энгийн, 5 MB, хоосон, байхгүй файл, хавтас, ижил файл, дарж бичих…"
+  step "bash test.sh"
+  say "strace: openat → fd 3, 4; read/write давтана; read 0 = EOF; close"
+  step "rm -f /tmp/out.txt; printf 'input.txt\n/tmp/out.txt\n' | strace -e trace=openat,read,write,close ./FileCopy 2>&1 | tail -12"
+  say "Windows хувилбарыг PowerShell-д: gdb -q -batch -x trace_win.gdb FileCopy.exe"
+  cd ..
+}
+
+lab3() {
+  cd lab3 && make -s
+  say "3.21: fork() — хүү процесс Collatz дарааллыг хэвлэнэ, эцэг wait() хийнэ"
+  step "./collatz 35"
+  say "3.22: хүү дундын санах ойд бичнэ, эцэг уншиж хэвлэнэ"
+  step "./collatz_shm 35"
+  say "3.19: exec-ээс өмнөх хугацааг pipe-аар эцэгт өгч, зөрүүг бодно"
+  step "./time_pipe sleep 1; ./time_shm ls > /dev/null"
+  say "3.20: 300–5000 PID-ийг bitmap-аар удирдана"
+  step "./pid_manager"
+  say "3.18: эцэг wait() хийхгүй тул хүү zombie (Z, <defunct>) болно"
+  step "timeout 4 ./zombie"
+  cd ..
+}
+
+lab4() {
+  cd lab4 && make -s
+  say "4.22: дундаж, min, max-ийг 3 урсгал зэрэг бодно"
+  step "./stats 90 81 78 95 79 72 85"
+  say "4.23: анхны тоог тусдаа урсгал хэвлэнэ"
+  step "./primes 50"
+  say "4.24/4.25: Monte Carlo π — Pthreads ба OpenMP (reduction)"
+  step "./monte_carlo 10000000; ./monte_carlo_omp 10000000"
+  say "4.27: Фибоначчи — урсгал массивт бичнэ, эцэг join хийгээд хэвлэнэ"
+  step "./fib 15"
+  say "4.28: 100 урсгал PID авна — мутексээр хамгаалсан тул давхардалгүй"
+  step "./pid_manager_mt | tail -3"
+  say "4.26: мулти-урсгалт date server — холболт бүрт урсгал"
+  step "(java DateServerMT.java & s=\$!; sleep 3; java DateClient.java; kill \$s)"
+  cd ..
+}
+
+lab5() {
+  cd lab5
+  say "Лаб 5 зөвхөн PDF. Гараар бодсон хариултыг симуляцаар шалгасан"
+  step "python3 sched_sim.py"
+  say "5.3 FCFS 10.53 / SJF 9.53 / idle+SJF 6.87; 5.4 SJF WT 4.6; 5.5 TAT 30, WT 12.5, CPU 87.5%"
+  cd ..
+}
+
 lab6() {
   cd lab6 && make -s
   say "6.33: нөөцийн тоолуур (5 лиценз) синхрончлолгүй — уралдааны нөхцөл"
@@ -84,12 +152,12 @@ lab10() {
 lab11() { say "Лаб 11 (Бүлэг 12): программгүй — lab11/report/lab11_report.pdf-ийг нээж хариултаа тайлбарла"; }
 lab12() { say "Лаб 12 (Бүлэг 13): программгүй — lab12/report/lab12_report.pdf-ийг нээж хариултаа тайлбарла"; }
 
-[ $# -eq 0 ] && { echo "Хэрэглээ: bash hamgaalalt.sh <лаб №> [...]   (6–12)"; exit 1; }
+[ $# -eq 0 ] && { echo "Хэрэглээ: bash hamgaalalt.sh <лаб №> [...]   (1–12)"; exit 1; }
 for n in "$@"; do
   if declare -F "lab$n" > /dev/null; then
     printf '\n\033[1;36m==================== Лаб %s ====================\033[0m\n' "$n"
     "lab$n"
   else
-    echo "Лаб $n-д үзүүлэн алга (6–12)"
+    echo "Лаб $n-д үзүүлэн алга (1–12)"
   fi
 done

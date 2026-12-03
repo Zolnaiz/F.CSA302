@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Лаб бүрийн hamgaalalt.md → labN/report/labN_hamgaalalt.pdf, мөн лаб 1, 2-ын тайлан.
+# Лаб бүрийн labN/report/hamgaalalt.md → labN/report/labN_hamgaalalt.pdf, мөн лаб 1, 2-ын тайлан.
 #   bash tools/build_guides.sh          # бүгд
 #   bash tools/build_guides.sh 9 10     # сонгосон лабууд
 # Шаардлага: texlive-xetex texlive-latex-extra fonts-dejavu python3

@@ -2,10 +2,12 @@
 # Лаб №10 — хамгаалалтын үзүүлэн.
 #   Windows: энэ хавтсан дахь hamgaalalt.bat дээр хоёр дарна.
 #   Ubuntu:  bash hamgaalalt.sh
+# Код бүрийн зорилго: report/lab10_hamgaalalt.pdf → "Энэ хавтсанд юу байна?"
 # Ногоон мөр гарахад Enter дарвал тушаал ажиллана. Шар мөр — багшид хэлэх санаа.
 # Юу хэлэхийг дэлгэрэнгүй: report/lab10_hamgaalalt.pdf
 set -u
 cd "$(dirname "$0")"
+trap 'make -s clean 2>/dev/null' EXIT   # дуусахад хөрвүүлсэн программыг цэвэрлэнэ
 
 say()  { printf '\n\033[1;33m# %s\033[0m\n' "$*"; }
 step() {

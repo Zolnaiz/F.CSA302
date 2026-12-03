@@ -2,6 +2,7 @@
 # Лаб №5 — хамгаалалтын үзүүлэн.
 #   Windows: энэ хавтсан дахь hamgaalalt.bat дээр хоёр дарна.
 #   Ubuntu:  bash hamgaalalt.sh
+# Код бүрийн зорилго: report/lab5_hamgaalalt.pdf → "Энэ хавтсанд юу байна?"
 # Ногоон мөр гарахад Enter дарвал тушаал ажиллана. Шар мөр — багшид хэлэх санаа.
 # Юу хэлэхийг дэлгэрэнгүй: report/lab5_hamgaalalt.pdf
 set -u
